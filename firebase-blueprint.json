@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "Operator Profile",
+      "description": "Private operator profile, loadout selection, control preferences, and career combat stats owned by an authenticated player.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "callsign": { "type": "string", "description": "Display callsign (3-20 characters)." },
+        "primaryWeapon": { "type": "string", "enum": ["CARBINE", "SMG", "SHOTGUN", "DMR"] },
+        "secondaryWeapon": { "type": "string", "enum": ["CARBINE", "SMG", "SHOTGUN", "DMR"] },
+        "accentColor": { "type": "string", "enum": ["AMBER", "CYAN", "CRIMSON", "LIME"] },
+        "kills": { "type": "integer", "description": "Lifetime eliminations." },
+        "deaths": { "type": "integer", "description": "Lifetime deaths." },
+        "wins": { "type": "integer", "description": "Lifetime match victories." },
+        "matchesPlayed": { "type": "integer", "description": "Lifetime completed matches." },
+        "xp": { "type": "integer", "description": "Lifetime experience points." },
+        "sensitivity": { "type": "number", "description": "Aim sensitivity multiplier (0.5-2.0)." },
+        "autoFire": { "type": "boolean", "description": "Auto-fire when right stick engages target." },
+        "aimAssist": { "type": "boolean", "description": "Subtle magnetic aim-assist cone toggle." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written on each update." }
+      },
+      "required": [
+        "userId", "callsign", "primaryWeapon", "secondaryWeapon", "accentColor",
+        "kills", "deaths", "wins", "matchesPlayed", "xp",
+        "sensitivity", "autoFire", "aimAssist", "createdAt", "updatedAt"
+      ]
+    },
+    "MatchRecord": {
+      "title": "Match Record",
+      "description": "Completed match summary stored in the owner's private history subcollection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "mapId": { "type": "string", "enum": ["FOUNDRY", "OUTPOST"] },
+        "mode": { "type": "string", "enum": ["TDM", "FFA"] },
+        "matchType": { "type": "string", "enum": ["SOLO_BOTS", "MULTIPLAYER"] },
+        "kills": { "type": "integer" },
+        "deaths": { "type": "integer" },
+        "damageDealt": { "type": "integer" },
+        "victory": { "type": "boolean" },
+        "xpEarned": { "type": "integer" },
+        "weaponUsed": { "type": "string", "enum": ["CARBINE", "SMG", "SHOTGUN", "DMR"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "mapId", "mode", "matchType", "kills", "deaths",
+        "damageDealt", "victory", "xpEarned", "weaponUsed", "createdAt"
+      ]
+    },
+    "MultiplayerRoom": {
+      "title": "Multiplayer Room",
+      "description": "Live multiplayer arena room document keyed by a 6-character uppercase join code.",
+      "type": "object",
+      "properties": {
+        "hostUid": { "type": "string" },
+        "hostCallsign": { "type": "string" },
+        "mapId": { "type": "string", "enum": ["FOUNDRY", "OUTPOST"] },
+        "mode": { "type": "string", "enum": ["TDM", "FFA"] },
+        "status": { "type": "string", "enum": ["WAITING", "PLAYING", "FINISHED"] },
+        "maxPlayers": { "type": "integer" },
+        "targetKills": { "type": "integer" },
+        "memberUids": { "type": "array", "description": "Bounded list of up to 4 player UIDs." },
+        "includeBots": { "type": "boolean" },
+        "winnerCallsign": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "hostUid", "hostCallsign", "mapId", "mode", "status",
+        "maxPlayers", "targetKills", "memberUids", "includeBots", "createdAt", "updatedAt"
+      ]
+    },
+    "RoomPlayerState": {
+      "title": "Room Player State",
+      "description": "Live synchronized operator state inside a multiplayer room.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "callsign": { "type": "string" },
+        "team": { "type": "integer" },
+        "weaponId": { "type": "string", "enum": ["CARBINE", "SMG", "SHOTGUN", "DMR"] },
+        "accentColor": { "type": "string", "enum": ["AMBER", "CYAN", "CRIMSON", "LIME"] },
+        "ready": { "type": "boolean" },
+        "posX": { "type": "number" },
+        "posY": { "type": "number" },
+        "aimAngle": { "type": "number" },
+        "hp": { "type": "integer" },
+        "alive": { "type": "boolean" },
+        "dashing": { "type": "boolean" },
+        "kills": { "type": "integer" },
+        "deaths": { "type": "integer" },
+        "shotSeq": { "type": "integer" },
+        "shotDir": { "type": "number" },
+        "memberUids": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "callsign", "team", "weaponId", "accentColor", "ready",
+        "posX", "posY", "aimAngle", "hp", "alive", "dashing",
+        "kills", "deaths", "shotSeq", "shotDir", "memberUids", "updatedAt"
+      ]
+    },
+    "HitEvent": {
+      "title": "Multiplayer Hit Event",
+      "description": "Short-lived damage event delivered from attacker to target inside a live match room.",
+      "type": "object",
+      "properties": {
+        "attackerUid": { "type": "string" },
+        "attackerCallsign": { "type": "string" },
+        "targetUid": { "type": "string" },
+        "damage": { "type": "integer" },
+        "weaponId": { "type": "string", "enum": ["CARBINE", "SMG", "SHOTGUN", "DMR"] },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "attackerUid", "attackerCallsign", "targetUid", "damage", "weaponId", "memberUids", "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Operator profile, loadout, settings, and career statistics."
+    },
+    "/users/{userId}/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Owner-scoped completed match history."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/MultiplayerRoom" },
+      "description": "Real-time multiplayer rooms keyed by 6-character code."
+    },
+    "/rooms/{roomId}/players/{playerId}": {
+      "schema": { "$ref": "#/entities/RoomPlayerState" },
+      "description": "Throttled live position, aim, firing, and scoreboard state per player."
+    },
+    "/rooms/{roomId}/hits/{hitId}": {
+      "schema": { "$ref": "#/entities/HitEvent" },
+      "description": "Ephemeral hit/damage events exchanged between room participants."
+    }
+  }
+}

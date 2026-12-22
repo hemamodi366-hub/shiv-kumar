@@ -1,0 +1,6 @@
+{
+  "name": "Vanguard",
+  "description": "Tactical third-person shooter featuring smooth dual-thumb controls, dash-and-cover combat arenas, smart AI bots, and real-time multiplayer rooms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
